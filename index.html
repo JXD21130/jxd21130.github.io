@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red or Blue</title>
+<meta name="description" content="Red button or blue button? Cast your vote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F3E7CF">
+<!-- ANUNCIOS: cuando AdSense te apruebe, descomenta y pon tu ID de editor -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<style>
+:root{--bg:#F3E7CF;--card:#FFFBF2;--ink:#231B14;--mute:#7A6A57;--line:#231B14;--soft:#E6D6B8;--red:#D9342B;--blue:#2459C9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1915;--card:#2A241E;--ink:#F3E7CF;--mute:#B3A48E;--line:#F3E7CF;--soft:#3A322A;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1160px;margin:auto;padding:18px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;line-height:1;font-size:1.05rem}
+.coin{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.right{display:flex;gap:8px;align-items:center}
+.pills{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
+.pills button{background:none;border:0;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.pills button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.flag{background:var(--card);border:2px solid var(--line);border-radius:999px;width:46px;height:42px;font-size:1.4rem;cursor:pointer}
+.layout{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:28px;max-width:1160px;margin:auto;padding:8px 20px 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line)}
+.ad{padding:10px;align-self:start;position:sticky;top:20px}
+.ad small{display:block;font-size:.72rem;color:var(--mute);margin-bottom:8px}
+.ad .slot{min-height:600px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:.8rem}
+.ad-bottom{display:none;margin:0 20px 28px}.ad-bottom .slot{min-height:100px}
+main{text-align:center;max-width:620px;margin:auto;width:100%}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 12px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:900;letter-spacing:-.035em;line-height:.95;margin:18px 0 26px}
+.band{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:14px;margin-bottom:34px}
+.band b{font-size:clamp(2rem,6vw,3rem);font-weight:900;letter-spacing:-.03em}
+.band span{color:var(--mute);font-weight:600}
+.btns{display:flex;justify-content:center;gap:clamp(28px,9vw,90px)}
+.big{width:clamp(120px,26vw,180px);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);cursor:pointer;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.4),transparent 42%),var(--c);box-shadow:0 10px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.big.r{--c:var(--red)}.big.b{--c:var(--blue)}
+.big:active,.big.on{transform:translateY(8px);box-shadow:0 2px 0 var(--line)}
+.big:disabled{cursor:default}.big:disabled:not(.on){opacity:.3}
+.msg{margin-top:36px;min-height:3em;color:var(--mute);font-weight:600}
+.msg button{display:inline-block;margin-top:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer}
+.seal{position:relative;margin-top:30px;padding:20px 22px;text-align:left;overflow:hidden}
+.seal .stamp{display:inline-block;color:var(--red);border:3px solid var(--red);border-radius:6px;padding:3px 10px;font-weight:900;transform:rotate(-4deg);margin-bottom:10px}
+.seal p{color:var(--mute);line-height:1.5}
+.seal p b{color:var(--ink)}
+.bars{list-style:none;padding:0;margin-top:30px;display:grid;gap:12px;text-align:left}
+.bars li{display:flex;align-items:center;gap:12px}
+.bars .bar{flex:1;height:38px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);position:relative}
+.bars .bar i{display:block;height:100%}
+.bars .bar u{position:absolute;left:12px;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:800;color:#fff}
+.bars .num{font-weight:900;font-size:1.3rem;min-width:3.6em;text-align:right}
+#about{text-align:left;padding:26px;line-height:1.6;font-size:1.1rem;margin-top:10px}
+#about p+p{margin-top:1em}
+footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;padding:0 20px 32px;color:var(--mute);font-size:.9rem}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.ad{display:none}.ad-bottom{display:block}}
+@media (max-width:520px){.logo span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="coin" aria-hidden="true"></div><span>Red<br>or Blue</span></div>
+  <div class="right">
+    <nav class="pills"><button id="tVote" aria-selected="true" data-i="vote"></button><button id="tAbout" aria-selected="false" data-i="about"></button></nav>
+    <button class="flag" id="lang" aria-label="Switch language"></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="ad card"><small data-i="ad"></small><div class="slot">160×600</div>
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="YYYY" data-ad-format="vertical"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> -->
+  </aside>
+  <main>
+    <section id="vote">
+      <span class="live"><i></i><span id="liveTxt"></span></span>
+      <h1 data-i="title"></h1>
+      <div class="band card"><b id="tot">0</b><span data-i="votes"></span></div>
+      <div class="btns">
+        <button class="big r" id="bRed" aria-label="Red"></button>
+        <button class="big b" id="bBlue" aria-label="Blue"></button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="seal card" id="seal"><b class="stamp" data-i="sealed"></b><p id="sealTxt"></p></div>
+      <ul class="bars" id="res" hidden>
+        <li><span class="bar"><i id="rR" style="background:var(--red)"></i><u data-i="redL"></u></span><span class="num" id="pR"></span></li>
+        <li><span class="bar"><i id="rB" style="background:var(--blue)"></i><u data-i="blueL"></u></span><span class="num" id="pB"></span></li>
+      </ul>
+    </section>
+    <section id="about" class="card" hidden><p data-i="a1"></p><p data-i="a2"></p><p data-i="a3"></p><p data-i="a4"></p><p data-i="a5"></p></section>
+  </main>
+  <aside class="ad card"><small data-i="ad"></small><div class="slot">160×600</div></aside>
+</div>
+<div class="ad ad-bottom card"><small data-i="ad"></small><div class="slot">320×100</div></div>
+
+<footer>
+  <a href="privacy.html" data-i="privacy"></a>
+</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,onSnapshot,writeBatch,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 1) Pega aquí la config de tu proyecto Firebase
+const firebaseConfig={apiKey:"TU_API_KEY",authDomain:"TU_PROYECTO.firebaseapp.com",projectId:"TU_PROYECTO",appId:"TU_APP_ID"};
+// 2) Fecha de revelación de resultados
+const REVEAL_AT=new Date("2027-01-31T20:00:00Z");
+
+const T={
+ en:{vote:"Vote",about:"What is it?",ad:"Advertisement",title:"Red or blue?",votes:"votes",live:"Live count",final:"Final result",sealed:"SEALED",redL:"Red",blueL:"Blue",sealTxt:d=>`Until <b>${d}</b> you can only see how many people have voted. Then we open the box.`,
+  signin:"Sign in with Google to vote",login:"Sign in",confirm:c=>`Press again to confirm ${c}`,red:"red",blue:"blue",
+  done:c=>`You chose ${c}. Results on ${REVEAL_AT.toLocaleDateString("en",{day:"numeric",month:"long"})}.`,err:"Couldn’t save your vote. Try again.",
+  
+  a1:"Everyone in the world must privately press a button: red or blue.",
+  a2:"If more than 50% press blue, everyone survives. If not, only those who pressed red survive.",
+  a3:"Red is safe for you. Blue only works if enough people trust each other. What do you press?",
+  a4:"It’s a coordination game: pressing red can never kill you, but if everyone thought that way, nobody would need saving. Pressing blue is a bet on other people. Some see blue as the moral choice; others say red is the only rational one, since nobody dies if everyone picks it.",
+  a5:"Here, each Google account votes once and nobody can see the split until the reveal date, so your choice isn’t influenced by what others did.",
+  privacy:"Privacy"},
+ es:{vote:"Votar",about:"¿Qué es?",ad:"Publicidad",title:"¿Rojo o azul?",votes:"votos",live:"Recuento en directo",final:"Resultado final",sealed:"PRECINTADA",redL:"Rojo",blueL:"Azul",sealTxt:d=>`Hasta el <b>${d}</b> solo se ve cuánta gente ha votado. Entonces abrimos la urna.`,
+  signin:"Inicia sesión con Google para votar",login:"Iniciar sesión",confirm:c=>`Pulsa otra vez para confirmar ${c}`,red:"rojo",blue:"azul",
+  done:c=>`Elegiste ${c}. Resultados el ${REVEAL_AT.toLocaleDateString("es",{day:"numeric",month:"long"})}.`,err:"No se pudo guardar tu voto. Inténtalo de nuevo.",
+  
+  a1:"Todo el mundo debe pulsar en secreto un botón: rojo o azul.",
+  a2:"Si más del 50% pulsa azul, todos sobreviven. Si no, solo sobreviven quienes pulsaron rojo.",
+  a3:"El rojo es seguro para ti. El azul solo funciona si suficiente gente confía en los demás. ¿Cuál pulsas?",
+  a4:"Es un juego de coordinación: pulsar rojo nunca puede matarte, pero si todos pensaran así nadie necesitaría salvarse. Pulsar azul es apostar por los demás. Hay quien ve el azul como la opción moral y quien dice que el rojo es la única racional, porque si todos lo eligen no muere nadie.",
+  a5:"Aquí cada cuenta de Google vota una vez y nadie ve el reparto hasta la fecha de revelación, así tu elección no depende de lo que hayan hecho los demás.",
+  privacy:"Privacidad"}
+};
+let L=localStorage.getItem("lang")||"en",total=0,user=null,myVote=null,pending=null,results=null,state="loading";
+const $=id=>document.getElementById(id);
+
+function render(){
+ const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+ $("lang").textContent=L==="en"?"🇪🇸":"🇺🇸";
+ $("tot").textContent=total.toLocaleString(L);
+ const open=results&&Date.now()>=REVEAL_AT;
+ $("liveTxt").textContent=open?t.final:t.live;
+ $("sealTxt").innerHTML=t.sealTxt(REVEAL_AT.toLocaleString(L,{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
+ $("seal").hidden=!!open;
+ $("bRed").classList.toggle("on",myVote==="red"||pending==="red");
+ $("bBlue").classList.toggle("on",myVote==="blue"||pending==="blue");
+ $("bRed").disabled=$("bBlue").disabled=!!myVote;
+ const m=$("msg");
+ if(!user&&state!=="loading")m.innerHTML=`${t.signin}<br><button id="login">${t.login}</button>`;
+ else if(myVote)m.textContent=t.done(t[myVote]);
+ else if(pending)m.textContent=t.confirm(t[pending]);
+ else if(state==="error")m.textContent=t.err;
+ else m.textContent="";
+ const l=$("login");if(l)l.onclick=login;
+ if(open){const s=results.red+results.blue||1,r=Math.round(results.red/s*100);
+  $("res").hidden=false;$("rR").style.width=r+"%";$("rB").style.width=(100-r)+"%";$("pR").textContent=r+"%";$("pB").textContent=(100-r)+"%";}
+}
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{});
+onSnapshot(doc(db,"stats","public"),s=>{total=s.data()?.total||0;render()});
+getDoc(doc(db,"stats","results")).then(s=>{if(s.exists()){results=s.data();render()}}).catch(()=>{});
+onAuthStateChanged(auth,async u=>{
+ user=u;state="ready";
+ if(u){const v=await getDoc(doc(db,"votes",u.uid));myVote=v.exists()?v.data().choice:null;}
+ render();
+});
+
+async function choose(c){
+ if(!user)return login();
+ if(myVote)return;
+ if(pending!==c){pending=c;return render();}
+ const b=writeBatch(db);
+ b.set(doc(db,"votes",user.uid),{choice:c,ts:serverTimestamp()});
+ b.update(doc(db,"stats","public"),{total:increment(1)});
+ try{await b.commit();myVote=c;state="ready";}catch{state="error";}
+ pending=null;render();
+}
+$("bRed").onclick=()=>choose("red");$("bBlue").onclick=()=>choose("blue");
+$("lang").onclick=()=>{L=L==="en"?"es":"en";localStorage.setItem("lang",L);render()};
+const tab=a=>{$("vote").hidden=a;$("about").hidden=!a;$("tVote").setAttribute("aria-selected",!a);$("tAbout").setAttribute("aria-selected",a)};
+$("tVote").onclick=()=>tab(false);$("tAbout").onclick=()=>tab(true);
+render();
+</script>
+</body>
+</html>
